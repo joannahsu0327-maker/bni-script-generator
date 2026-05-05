@@ -5,208 +5,147 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BNI 締結 AI 說帖生成器</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
-
 <style>
 :root {
-  --bg-color: #fdfaf7;
-  --text-color: #2d2a26;
-  --primary-color: #a62626;
-  --accent-color: #e8dfd5;
-  --card-bg: #ffffff;
-  --border-radius: 14px;
-  --shadow: 0 4px 20px rgba(0,0,0,0.05);
+  --bg:#fdfaf7;
+  --text:#2d2a26;
+  --primary:#a62626;
+  --accent:#e8dfd5;
+  --card:#ffffff;
+  --shadow:0 4px 20px rgba(0,0,0,.06);
 }
-
-* { box-sizing: border-box; }
-
-body {
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
-  margin: 0;
-  padding: 40px 20px;
-  line-height: 1.7;
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  padding:36px 18px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+  line-height:1.75;
 }
-
-.container {
-  max-width: 950px;
-  margin: 0 auto;
+.container{max-width:960px;margin:auto;}
+header{text-align:center;margin-bottom:30px;}
+h1{color:var(--primary);margin-bottom:6px;}
+.desc{color:#666;font-size:14px;}
+.controls{
+  background:var(--card);
+  padding:24px;
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  margin-bottom:24px;
 }
-
-header {
-  text-align: center;
-  margin-bottom: 35px;
+.toggle{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin-bottom:18px;
 }
-
-h1 {
-  color: var(--primary-color);
-  margin-bottom: 8px;
+.toggle button{
+  border:1px solid var(--primary);
+  background:white;
+  color:var(--primary);
+  padding:10px 28px;
+  border-radius:999px;
+  font-weight:700;
+  cursor:pointer;
 }
-
-.description {
-  color: #666;
-  font-size: 0.95rem;
+.toggle button.active{
+  background:var(--primary);
+  color:white;
 }
-
-.controls {
-  background: var(--card-bg);
-  padding: 28px;
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow);
-  margin-bottom: 28px;
+textarea{
+  width:100%;
+  height:220px;
+  padding:14px;
+  border:1px solid var(--accent);
+  border-radius:12px;
+  font-size:15px;
+  font-family:inherit;
+  resize:vertical;
 }
-
-.toggle-group {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 22px;
-  background: #f0f0f0;
-  padding: 5px;
-  border-radius: 50px;
-  width: fit-content;
-  margin-left: auto;
-  margin-right: auto;
+.generate{
+  width:100%;
+  margin-top:14px;
+  padding:14px;
+  border:0;
+  border-radius:12px;
+  background:#2d2a26;
+  color:white;
+  font-weight:800;
+  font-size:16px;
+  cursor:pointer;
 }
-
-.toggle-btn {
-  border: none;
-  background: none;
-  padding: 10px 28px;
-  border-radius: 50px;
-  cursor: pointer;
-  font-weight: 500;
-  color: #888;
+.card{
+  background:white;
+  border-radius:16px;
+  padding:24px;
+  box-shadow:var(--shadow);
+  border-left:5px solid var(--accent);
+  margin-bottom:18px;
+  position:relative;
 }
-
-.toggle-btn.active {
-  background: var(--primary-color);
-  color: #fff;
+.card h3{
+  color:var(--primary);
+  margin-top:0;
+  padding-right:70px;
 }
-
-textarea {
-  width: 100%;
-  height: 220px;
-  border: 1px solid var(--accent-color);
-  border-radius: 10px;
-  padding: 14px;
-  font-family: inherit;
-  font-size: 0.95rem;
-  resize: vertical;
-  margin-bottom: 18px;
-  outline: none;
+.copy{
+  position:absolute;
+  top:18px;
+  right:18px;
+  border:1px solid var(--accent);
+  background:var(--bg);
+  border-radius:6px;
+  padding:5px 10px;
+  cursor:pointer;
+  font-size:12px;
 }
-
-textarea:focus {
-  border-color: var(--primary-color);
+.content{white-space:pre-wrap;font-size:15px;}
+.badge{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:6px;
+  font-size:13px;
+  font-weight:800;
+  margin-bottom:8px;
 }
-
-.generate-btn {
-  width: 100%;
-  background: var(--text-color);
-  color: white;
-  border: none;
-  padding: 15px;
-  border-radius: 10px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
+.ai{background:#fff8ec;color:#8a4b00;}
+.a{background:#ffebeb;color:#a62626;}
+.b{background:#eef2ff;color:#3730a3;}
+.r{background:#f0fdf4;color:#166534;}
+.host{background:#f3f3f3;color:#555;}
+.box{
+  display:block;
+  background:#fff8ec;
+  padding:12px 14px;
+  border-radius:10px;
+  border-left:4px solid #f59e0b;
+  margin:12px 0;
 }
-
-.results-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-}
-
-.card {
-  background: var(--card-bg);
-  border-radius: var(--border-radius);
-  padding: 25px;
-  box-shadow: var(--shadow);
-  position: relative;
-  border-left: 5px solid var(--accent-color);
-}
-
-.card h3 {
-  margin-top: 0;
-  color: var(--primary-color);
-  font-size: 1.12rem;
-  padding-right: 80px;
-}
-
-.copy-btn {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  background: var(--bg-color);
-  border: 1px solid var(--accent-color);
-  padding: 5px 12px;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  cursor: pointer;
-  color: #666;
-}
-
-.script-content {
-  white-space: pre-wrap;
-  font-size: 0.96rem;
-}
-
-.role-badge {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  font-weight: bold;
-  margin-bottom: 8px;
-}
-
-.badge-a { background: #ffebeb; color: #a62626; }
-.badge-b { background: #eef2ff; color: #3730a3; }
-.badge-r { background: #f0fdf4; color: #166534; }
-.badge-host { background: #f3f3f3; color: #555; }
-.badge-ai { background: #fff8ec; color: #8a4b00; }
-
-.highlight-box {
-  display: block;
-  background: #fff8ec;
-  padding: 12px 14px;
-  border-radius: 8px;
-  margin: 12px 0;
-  border-left: 4px solid #f59e0b;
-  line-height: 1.8;
-}
-
-.warning {
-  color: #a62626;
-  font-size: 0.9rem;
-  margin-top: 8px;
-}
-
-@media (max-width: 600px) {
-  body { padding: 20px 10px; }
-  .controls { padding: 18px; }
-  .toggle-btn { padding: 10px 18px; }
+.warn{color:#a62626;font-size:14px;}
+@media(max-width:600px){
+  body{padding:20px 10px;}
+  .controls{padding:18px;}
+  .toggle button{padding:10px 16px;}
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
-  <header>
-    <h1>BNI 締結 AI 說帖生成器</h1>
-    <p class="description">顧問版｜先判讀來賓，再產出實體 / 線上完整締結流程</p>
-  </header>
 
-  <div class="controls">
-    <div class="toggle-group">
-      <button id="btn-physical" class="toggle-btn active" onclick="setMode('physical')">實體例會</button>
-      <button id="btn-online" class="toggle-btn" onclick="setMode('online')">線上例會</button>
-    </div>
+<header>
+  <h1>BNI 締結 AI 說帖生成器</h1>
+  <div class="desc">Question System 版｜先判讀來賓，再產生話題地圖、問題路徑與完整締結流程</div>
+</header>
 
-    <textarea id="guestData" placeholder="請貼上來賓資料，例如：
+<div class="controls">
+  <div class="toggle">
+    <button id="physicalBtn" class="active" onclick="setMode('physical')">實體例會</button>
+    <button id="onlineBtn" onclick="setMode('online')">線上例會</button>
+  </div>
+
+     <textarea id="guestData" placeholder="請貼上來賓資料，例如：
 ■ 1.引薦人姓名：王小虎
 ■ 2.來賓姓名：吳大明
 ■ 3.公司名稱：世界之大
@@ -219,176 +158,335 @@ textarea:focus {
 ■ 12.締結A：許瓊玉
 ■ 13.締結B：戴湄芳"></textarea>
 
-    <button class="generate-btn" onclick="generateScripts()">生成締結說帖</button>
-  </div>
+  <button class="generate" onclick="generate()">生成締結策略與流程</button>
+</div>
 
-  <div id="results" class="results-grid"></div>
+<div id="results"></div>
+
 </div>
 
 <script>
-let currentMode = 'physical';
+let currentMode = "physical";
 
-function setMode(mode) {
+function setMode(mode){
   currentMode = mode;
-  document.getElementById('btn-physical').classList.toggle('active', mode === 'physical');
-  document.getElementById('btn-online').classList.toggle('active', mode === 'online');
+  document.getElementById("physicalBtn").classList.toggle("active", mode === "physical");
+  document.getElementById("onlineBtn").classList.toggle("active", mode === "online");
 }
 
-function pick(text, labels) {
+function pick(text, labels){
   const lines = text.split(/\n+/);
-  for (const raw of lines) {
-    const line = raw.replace(/^\s*[■\-•*]?\s*/, '').trim();
-    for (const label of labels) {
-      if (line.includes(label)) {
+  for(const raw of lines){
+    const line = raw.replace(/^\s*[■\-•*]?\s*/, "").trim();
+    for(const label of labels){
+      if(line.includes(label)){
         const parts = line.split(/[:：]/);
-        if (parts.length > 1) return parts.slice(1).join('：').trim();
+        if(parts.length > 1) return parts.slice(1).join("：").trim();
       }
     }
   }
-  return '';
+  return "";
 }
 
-function parseData(text) {
-  const guestName = pick(text, ['來賓姓名']);
-
+function parseData(text){
   return {
-    referrer: pick(text, ['引薦人姓名']) || '引薦人',
-    guestName: guestName || '來賓',
-    company: pick(text, ['公司名稱']) || '公司',
-    industry: pick(text, ['代表行業']) || '專業領域',
-    title: pick(text, ['職位稱呼']) || '負責人',
-    years: pick(text, ['行業年資']) || '多年',
-    service: pick(text, ['服務內容簡述']) || '服務內容',
-    partners: pick(text, ['需合作對象']) || '適合合作對象',
-    challenge: pick(text, ['目前事業遇到的挑戰']) || '目前事業上的卡關',
-    closerA: pick(text, ['締結A']) || '締結A',
-    closerB: pick(text, ['締結B']) || '締結B'
+    referrer: pick(text, ["引薦人姓名"]) || "引薦人",
+    guestName: pick(text, ["來賓姓名"]) || "來賓",
+    company: pick(text, ["公司名稱"]) || "公司",
+    industry: pick(text, ["代表行業"]) || "專業領域",
+    title: pick(text, ["職位稱呼"]) || "負責人",
+    years: pick(text, ["行業年資"]) || "多年",
+    service: pick(text, ["服務內容簡述"]) || "服務內容",
+    partners: pick(text, ["需合作對象"]) || "適合合作對象",
+    challenge: pick(text, ["目前事業遇到的挑戰"]) || "目前事業上的卡關",
+    closerA: pick(text, ["締結A"]) || "締結A",
+    closerB: pick(text, ["締結B"]) || "締結B"
   };
 }
 
-function getFormalTitle(data) {
-  if (!data.guestName || data.guestName === '來賓') return '來賓';
-  return data.guestName.charAt(0) + '總';
+function formalTitle(data){
+  if(!data.guestName || data.guestName === "來賓") return "來賓";
+  return data.guestName.charAt(0) + "總";
 }
 
-function getCasualTitle(data) {
-  if (!data.guestName || data.guestName === '來賓') return '來賓';
-  return data.guestName.charAt(0) + '老闆';
+function casualTitle(data){
+  if(!data.guestName || data.guestName === "來賓") return "來賓";
+  return data.guestName.charAt(0) + "老闆";
 }
 
-function analyzeGuest(data) {
+function analyzeGuest(data){
   const text = `${data.industry} ${data.service} ${data.challenge}`;
 
-  let industryType = '一般服務型';
-  let strategy = '先釐清目前卡點，再讓來賓看見穩定合作與轉介紹的價值。';
-  let valueQuestion = `如果「${data.challenge}」這件事改善了，對你最大的改變會是什麼？`;
-  let focus = '客源穩定、合作機會、信任建立';
+  let type = "一般服務型｜穩定客源型";
+  let core = "表面是事業卡關，本質多半是缺少穩定客源、轉介紹機制，或客戶來源不可控。";
+  let strategy = "先釐清目前客源來源與穩定度，再引導來賓看見「穩定客源」與「精準客戶」的差別。";
+  let safeTopics = ["目前客戶怎麼來", "主要服務誰", "平常工作模式"];
+  let deepTopics = ["客戶是否穩定", "是否需要一直開發新客", "成交是否順利"];
+  let keyTopics = ["收入穩定性", "客源可預測性", "是否有轉介紹"];
+  let firstQuestions = [
+    "你現在客戶大多怎麼來？",
+    "比較是自己找，還是有人介紹？",
+    "目前這樣穩定嗎？"
+  ];
+  let painQuestions = [
+    "現在最讓你花心力的是哪一塊？",
+    "是找客戶，還是成交比較卡？",
+    "如果這樣持續，接下來半年會怎麼樣？"
+  ];
+  let valueQuestion = "如果客源變穩，對你影響最大的是什麼？";
 
-  if (text.includes('咖啡') || text.includes('設備') || text.includes('租賃') || text.includes('維修') || text.includes('原物料')) {
-    industryType = 'B2B合作型';
-    strategy = '協助來賓看見企業、店家、商用空間與長期合作通路的價值。';
-    valueQuestion = '如果未來有更多企業、店家或商用空間，是透過夥伴介紹來認識你的服務，對你的營運穩定度會有什麼幫助？';
-    focus = '企業合作、店家通路、長期維護與供應關係';
+  if(text.includes("成交") || text.includes("業績") || text.includes("開發") || text.includes("銷售")){
+    type = "一般服務型｜銷售成交型";
+    core = "表面是業績或成交卡住，本質是客戶來源品質、信任建立與成交效率不足。";
+    strategy = "先問目前客戶來源，再引導來賓看見「信任來源」對成交效率的影響。";
+    safeTopics = ["目前客戶來源", "成交流程", "客戶最常猶豫什麼"];
+    deepTopics = ["成交週期", "客戶信任感", "陌生開發成本"];
+    keyTopics = ["成交效率", "信任關係", "高品質名單"];
+    firstQuestions = [
+      "你現在客戶主要是自己開發，還是有人介紹？",
+      "成交前客戶最常卡在哪裡？",
+      "目前成交週期大概長嗎？"
+    ];
+    painQuestions = [
+      "你覺得比較耗力的是找客戶，還是讓客戶信任？",
+      "如果一直靠自己開發，對時間跟業績有什麼影響？",
+      "你會希望未來多一點哪一種客戶來源？"
+    ];
+    valueQuestion = "如果客戶一開始就是透過信任介紹來的，對你的成交效率會有什麼差別？";
   }
 
-  if (text.includes('命理') || text.includes('顧問') || text.includes('教練') || text.includes('諮詢')) {
-    industryType = '高信任服務型';
-    strategy = '重點不是大量曝光，而是讓對的人透過信任介紹理解他的專業。';
-    valueQuestion = '如果有更多人是透過信任介紹來找你，而不是你自己一直說明專業，你覺得差別會是什麼？';
-    focus = '信任轉介紹、個人品牌、精準客戶';
+  if(text.includes("服務") || text.includes("保養") || text.includes("維護") || text.includes("客戶關係")){
+    type = "一般服務型｜關係經營型";
+    core = "表面是客源問題，本質是需要長期關係、重複服務與信任累積。";
+    strategy = "從客戶關係、回購、長期服務切入，不要只談單次成交。";
+    safeTopics = ["客戶回流比例", "是否有熟客", "服務後是否容易轉介紹"];
+    deepTopics = ["客戶黏著度", "維護關係成本", "是否有長期合作"];
+    keyTopics = ["長期信任", "回購與續約", "口碑轉介紹"];
+    firstQuestions = [
+      "你的客戶比較多是一次性，還是會長期服務？",
+      "目前熟客或回流客比例高嗎？",
+      "客戶服務後會不會幫你介紹？"
+    ];
+    painQuestions = [
+      "現在最花心力的是服務新客，還是維持關係？",
+      "如果客戶不穩定，對你的排程或收入影響大嗎？",
+      "你會希望未來多一點長期合作型客戶嗎？"
+    ];
+    valueQuestion = "如果未來有更多長期合作或會回流的客戶，對你的事業穩定度會有什麼幫助？";
   }
 
-  if (text.includes('保險') || text.includes('房仲') || text.includes('理財')) {
-    industryType = '高信任成交型';
-    strategy = '協助來賓看見「信任名單」比陌生開發更能降低成交阻力。';
-    valueQuestion = '如果客戶一開始就是透過信任關係被介紹來的，對你的成交與後續服務會有什麼影響？';
-    focus = '信任名單、成交效率、長期服務';
+  if(text.includes("專業") || text.includes("技術") || text.includes("工程") || text.includes("會計") || text.includes("法律")){
+    type = "一般服務型｜專業信任型";
+    core = "表面是客源問題，本質是專業門檻高，客戶需要透過信任理解其價值。";
+    strategy = "從專業信任、需求對位、被正確引薦切入。";
+    safeTopics = ["客戶通常因為什麼需求找你", "專業是否需要解釋", "客戶最在意什麼"];
+    deepTopics = ["信任建立", "需求是否精準", "溝通成本"];
+    keyTopics = ["專業信任", "精準需求", "被正確介紹"];
+    firstQuestions = [
+      "你的客戶通常是在什麼情況下會需要你？",
+      "你的專業在成交前，需要花很多時間解釋嗎？",
+      "目前客戶需求精準嗎？"
+    ];
+    painQuestions = [
+      "現在最花心力的是找到客戶，還是讓客戶理解你的價值？",
+      "如果需求不精準，會不會增加很多溝通成本？",
+      "你希望未來被介紹來的客戶，最好先具備什麼條件？"
+    ];
+    valueQuestion = "如果未來來的客戶是已經理解你專業價值的人，對你的合作品質會有什麼差別？";
   }
 
-  if (text.includes('攝影') || text.includes('彩妝') || text.includes('造型') || text.includes('美容')) {
-    industryType = '個人品牌服務型';
-    strategy = '協助來賓看見風格、作品與信任感如何透過人脈被精準推薦。';
-    valueQuestion = '如果客戶可以更精準理解你的風格與專業，再被介紹過來，對你的接案品質會有什麼改變？';
-    focus = '作品信任、風格對位、精準客群';
+  if(text.includes("咖啡") || text.includes("設備") || text.includes("租賃") || text.includes("維修") || text.includes("原物料")){
+    type = "B2B合作型";
+    core = "表面是缺少客源，本質是缺少穩定企業、店家或商用空間的合作入口。";
+    strategy = "從企業合作、長期維護、穩定供應切入，不要只談單次客源。";
+    safeTopics = ["目前客戶是店家還是企業", "舊客與新客比例", "是否有長期維護客戶"];
+    deepTopics = ["新客開發成本", "企業合作穩定性", "客戶是否需要長期服務"];
+    keyTopics = ["商用合作", "穩定訂單", "長期供應"];
+    firstQuestions = [
+      "你現在客戶比較多是舊客，還是新開發來的？",
+      "比較多是企業、店家，還是個人客戶？",
+      "目前新客來源穩定嗎？"
+    ];
+    painQuestions = [
+      "現在最卡的是找到新客，還是談成長期合作？",
+      "如果沒有穩定合作來源，對營運影響最大的是哪一塊？",
+      "你會希望未來多一點哪一種合作對象？"
+    ];
+    valueQuestion = "如果未來有更多企業、店家或商用空間，是透過夥伴介紹來認識你的服務，對你的營運穩定度會有什麼幫助？";
   }
 
-  return { industryType, strategy, valueQuestion, focus };
+  if(text.includes("命理") || text.includes("顧問") || text.includes("教練") || text.includes("諮詢")){
+    type = "高信任服務型";
+    core = "表面是客源問題，本質是信任建立與專業理解不容易被陌生人快速感受到。";
+    strategy = "從信任介紹、口碑、讓對的人理解專業切入。";
+    safeTopics = ["客戶通常怎麼認識你", "服務前需要多少信任", "客戶最常因為什麼來找你"];
+    deepTopics = ["專業是否難說明", "是否常需要教育客戶", "陌生開發是否耗能"];
+    keyTopics = ["信任轉介紹", "個人品牌", "精準客戶"];
+    firstQuestions = [
+      "你現在的客戶，大多是怎麼認識你的？",
+      "比較多是熟人介紹，還是自己看內容找來？",
+      "你的服務在成交前，是不是很需要信任感？"
+    ];
+    painQuestions = [
+      "你覺得最花心力的是讓人理解你的專業，還是讓對的人找到你？",
+      "如果客戶不夠精準，對你的服務品質會有什麼影響？",
+      "你目前最希望被什麼樣的人介紹？"
+    ];
+    valueQuestion = "如果有更多人是透過信任介紹來找你，而不是你自己一直說明專業，你覺得差別會是什麼？";
+  }
+
+  if(text.includes("保險") || text.includes("房仲") || text.includes("理財")){
+    type = "高信任成交型";
+    core = "表面是開發客戶，本質是名單品質與信任感不足，導致成交阻力變高。";
+    strategy = "協助來賓看見「信任名單」比陌生開發更能降低成交阻力。";
+    safeTopics = ["目前名單來源", "陌生開發比例", "成交前最常被問什麼"];
+    deepTopics = ["信任建立成本", "成交週期", "客戶品質"];
+    keyTopics = ["信任名單", "成交效率", "長期服務"];
+    firstQuestions = [
+      "你現在客戶主要是自己開發，還是有人介紹？",
+      "陌生開發和熟人介紹，成交差異大嗎？",
+      "成交前最常卡在哪裡？"
+    ];
+    painQuestions = [
+      "你覺得現在最耗力的是找名單，還是建立信任？",
+      "如果名單品質不穩，對你的成交有什麼影響？",
+      "你會希望未來多一點什麼樣的客戶來源？"
+    ];
+    valueQuestion = "如果客戶一開始就是透過信任關係被介紹來的，對你的成交與後續服務會有什麼影響？";
+  }
+
+  if(text.includes("攝影") || text.includes("彩妝") || text.includes("造型") || text.includes("美容")){
+    type = "個人品牌服務型";
+    core = "表面是客源問題，本質是風格、作品與信任感需要被精準理解。";
+    strategy = "從精準客群、作品信任、風格對位切入。";
+    safeTopics = ["客戶如何找到你", "客戶最在意作品還是價格", "你最想服務哪類客戶"];
+    deepTopics = ["客戶是否精準", "是否常被比價", "作品價值是否被理解"];
+    keyTopics = ["作品信任", "風格對位", "精準接案"];
+    firstQuestions = [
+      "你的客戶通常是怎麼找到你的？",
+      "客戶比較在意你的作品風格，還是價格？",
+      "你最希望服務哪一類客戶？"
+    ];
+    painQuestions = [
+      "現在最花心力的是讓客戶理解你的價值，還是找到精準客戶？",
+      "如果客戶不精準，會不會讓你接案比較累？",
+      "你希望未來多一點什麼樣的案子？"
+    ];
+    valueQuestion = "如果客戶可以更精準理解你的風格與專業，再被介紹過來，對你的接案品質會有什麼改變？";
+  }
+
+  return {type, core, strategy, safeTopics, deepTopics, keyTopics, firstQuestions, painQuestions, valueQuestion};
 }
 
-function createCard(title, content) {
-  return { title, content };
+function card(title, content){
+  return {title, content};
 }
 
-function generateScripts() {
-  const rawData = document.getElementById('guestData').value;
-  const data = parseData(rawData);
-  const guestTitle = getFormalTitle(data);
-  const casualTitle = getCasualTitle(data);
+function list(arr){
+  return arr.map(x => "• " + x).join("\n");
+}
+
+function render(cards){
+  const results = document.getElementById("results");
+  results.innerHTML = "";
+  cards.forEach(c => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `
+      <button class="copy" onclick="copyCard(this)">複製</button>
+      <h3>${c.title}</h3>
+      <div class="content">${c.content}</div>
+    `;
+    results.appendChild(div);
+  });
+}
+
+function generate(){
+  const data = parseData(document.getElementById("guestData").value);
   const ai = analyzeGuest(data);
-  const results = document.getElementById('results');
-  results.innerHTML = '';
+  const guestTitle = formalTitle(data);
+  const casual = casualTitle(data);
 
-  const commonCards = [
-    createCard('STEP 0｜AI來賓策略判讀', `<span class="role-badge badge-ai">AI 分析</span>
+  const common = [
+    card("STEP 0｜AI策略判讀＋Question System", `<span class="badge ai">AI 分析</span>
 
-● 來賓：${data.guestName}
-● 建議正式稱呼：${guestTitle}
-● 產業：${data.industry}
-● 服務內容：${data.service}
-● 目前挑戰：${data.challenge}
+【來賓定位】
+來賓：${data.guestName}
+建議正式稱呼：${guestTitle}
+產業：${data.industry}
+服務內容：${data.service}
+目前挑戰：${data.challenge}
 
-● AI判斷產業類型：${ai.industryType}
-● 本次締結策略：${ai.strategy}
-● 觀察重點：${ai.focus}
+【AI判斷】
+產業類型：${ai.type}
+真正卡點：${ai.core}
+本次策略：${ai.strategy}
 
-判讀：
-這位來賓目前不是需要被推銷，而是需要先被理解。
-締結時要先讓他說出目前卡住的地方，再讓他自己看見「如果這個問題改善，會帶來什麼價值」。
+【話題地圖】
 
-本次流程重點：
-1. 第一階段：讓來賓說出目前卡點。
-2. 第二階段：讓來賓自己說出想要的結果。
-3. 例會中：讓來賓觀察合作模式。
-4. VIP室：才進入意願確認與分數處理。
+安全話題（容易開口）：
+${list(ai.safeTopics)}
+
+深入話題（開始有價值）：
+${list(ai.deepTopics)}
+
+關鍵話題（決策核心）：
+${list(ai.keyTopics)}
+
+【問題引導路徑】
+
+第一層｜開場：
+${list(ai.firstQuestions)}
+
+第二層｜挖深：
+${list(ai.painQuestions)}
+
+第三層｜價值：
+• ${ai.valueQuestion}
+
+【對話策略】
+✔ 先讓他講
+✔ 讓他自己說出問題
+✔ 讓他自己說出想要的結果
 
 禁止：
-✘ 一開始介紹 BNI 制度
-✘ 一開始說成功案例
+✘ 一開始介紹 BNI
+✘ 一開始講制度
 ✘ 一開始問要不要加入`),
 
-    createCard('角色分工｜來賓 / 締結A / 締結B / 活動協調員', `<span class="role-badge badge-a">締結 A</span>
+    card("角色分工｜來賓 / 締結A / 締結B / 活動協調員", `<span class="badge a">締結 A</span>
 ${data.closerA}
 主責：對來賓提問、引導價值、會後 VIP 室確認意願。
 定位：教練，不是業務。
 
-<span class="role-badge badge-b">締結 B</span>
+<span class="badge b">締結 B</span>
 ${data.closerB}
 實體：跟著來賓與締結A，觀察反應、補一句、不搶話。
 線上：負責開場、承接、交給締結A、提醒線上規則。
 
-<span class="role-badge badge-r">引薦人</span>
+<span class="badge r">引薦人</span>
 ${data.referrer}
 主責：說明為什麼邀請來賓，不主導締結。
 
-<span class="role-badge badge-host">活動協調員</span>
+<span class="badge host">活動協調員</span>
 實體流程控場者。
 主責：開場、邀請引薦人分享、宣布自由交流、帶回例會。`)
   ];
 
-  const physicalCards = [
-    createCard('STEP 0｜引薦人暖場', `<span class="role-badge badge-r">引薦人：</span>
+  const physical = [
+    card("STEP 0｜引薦人暖場", `<span class="badge r">引薦人：</span>
 
 「${guestTitle}，今天先放輕鬆，
 等一下就是簡單認識大家，
 感受一下這裡的互動方式就好。」`),
 
-    createCard('STEP 1｜活動協調員開場', `<span class="role-badge badge-host">活動協調員：</span>
+    card("STEP 1｜活動協調員開場", `<span class="badge host">活動協調員：</span>
 
 「各位早安，今天我們有一位來賓 ${guestTitle}，
 邀請他的引薦人 ${data.referrer}，
 來分享為什麼邀請他來到金鈺分會。」`),
 
-    createCard('STEP 2｜引薦人說明邀請原因', `<span class="role-badge badge-r">引薦人：</span>
+    card("STEP 2｜引薦人說明邀請原因", `<span class="badge r">引薦人：</span>
 
 「因為 ${guestTitle} 在 ${data.industry} 這個領域有專業，
 我觀察到他目前正在拓展『${data.challenge}』這一塊。
@@ -401,9 +499,9 @@ ${data.referrer}
 不用有壓力，
 主要是看看這樣的合作模式對他有沒有幫助。」
 
-<div class="warning">避免說：他很辛苦、來看看熱不熱鬧、對分會有幫助、人很多很厲害。</div>`),
+<div class="warn">避免說：他很辛苦、來看看熱不熱鬧、對分會有幫助、人很多很厲害。</div>`),
 
-    createCard('STEP 3｜活動協調員承接並宣布自由交流', `<span class="role-badge badge-host">活動協調員：</span>
+    card("STEP 3｜活動協調員承接並宣布自由交流", `<span class="badge host">活動協調員：</span>
 
 「謝謝 ${data.referrer} 的分享。
 
@@ -416,37 +514,26 @@ ${data.referrer}
 
 我們就開始自由交流。」`),
 
-    createCard('STEP 4｜自由交流中，締結A對來賓提問', `<span class="role-badge badge-a">締結 A 對來賓說：</span>
+    card("STEP 4｜自由交流中，締結A對來賓提問", `<span class="badge a">締結 A 對來賓說：</span>
 
 「${guestTitle}，剛剛聽到你目前做的是 ${data.industry}，
 我想先簡單了解一下你的狀況。」
 
 ① 事業背景：
-「請問你目前主要從事什麼事業？」
-「這個事業做多久了？」
-「目前公司規模大概如何？」
+${list(ai.firstQuestions)}
 
 ② 成就感：
-「在你的事業裡，
-什麼事情會讓你覺得最有成就感？」
+「在你的事業裡，什麼事情會讓你覺得最有成就感？」
 
 ③ 事業目標：
-「未來 1 到 3 年，
-你有什麼比較想達成的事業目標嗎？」
+「未來 1 到 3 年，你有什麼比較想達成的事業目標嗎？」
 
 ④ 核心探索：
-「剛剛資料裡有提到，
-你目前在『${data.challenge}』這一塊有挑戰。
+${list(ai.painQuestions)}
 
-我想了解一下，
-這件事目前對你最大的心力消耗是什麼？」
+<div class="box">重點：這一段是締結A問來賓，不是問引薦人，也不是問締結B。</div>`),
 
-「如果一直沒有改善，
-接下來半年可能會發生什麼事？」
-
-<div class="highlight-box">重點：這一段是締結A問來賓，不是問引薦人，也不是問締結B。</div>`),
-
-    createCard('STEP 5｜締結A做第二階段價值引導', `<span class="role-badge badge-a">締結 A 對來賓說：</span>
+    card("STEP 5｜締結A做第二階段價值引導", `<span class="badge a">締結 A 對來賓說：</span>
 
 「我整理一下你剛剛講的狀況。
 
@@ -456,26 +543,22 @@ ${data.referrer}
 
 「${ai.valueQuestion}」
 
-「比較像是客源穩定一點，
-還是可以接觸到更精準的客戶？」
+<div class="box">這一段不要介紹 BNI。讓來賓自己說出他想要的結果。</div>`),
 
-<div class="highlight-box">這一段不要介紹 BNI。讓來賓自己說出他想要的結果。</div>`),
-
-    createCard('STEP 6｜活動協調員 / 締結B做例會前提醒', `<span class="role-badge badge-host">活動協調員 / 締結B：</span>
+    card("STEP 6｜活動協調員 / 締結B做例會前提醒", `<span class="badge host">活動協調員 / 締結B：</span>
 
 「${guestTitle}，等一下例會開始後，
 想邀請你觀察三件事：
 
 第一，大家是怎麼介紹自己的專業。
 第二，大家是怎麼幫彼此創造商機。
-第三，裡面有哪些產業，
-可能跟你有合作或連結的機會。
+第三，裡面有哪些產業，可能跟你有合作或連結的機會。
 
 會後我們會再陪你聊一下感受，
 不用有壓力，
 主要是協助你判斷這個模式對你有沒有幫助。」`),
 
-    createCard('STEP 7｜正式例會，來賓觀察', `來賓進入觀察模式。
+    card("STEP 7｜正式例會，來賓觀察", `來賓進入觀察模式。
 
 重點：
 1. 不需要急著表態。
@@ -484,24 +567,19 @@ ${data.referrer}
 4. 觀察會員如何幫彼此創造商機。
 5. 觀察有哪些產業可能與自己連結。`),
 
-    createCard('STEP 8｜會後 VIP 室，締結A主導締結', `<span class="role-badge badge-a">締結 A 對來賓說：</span>
+    card("STEP 8｜會後 VIP 室，締結A主導締結", `<span class="badge a">締結 A 對來賓說：</span>
 
-「${guestTitle}，今天哪一段，
-你比較有感？」
+「${guestTitle}，今天哪一段，你比較有感？」
 
-「裡面有沒有哪幾個產業，
-你覺得比較有機會合作？」
+「裡面有沒有哪幾個產業，你覺得比較有機會合作？」
 
-「像這樣的合作模式，
-對你目前『${data.challenge}』的狀況，
-你覺得會有幫助嗎？」
+「像這樣的合作模式，對你目前『${data.challenge}』的狀況，你覺得會有幫助嗎？」
 
-「如果用 1 到 5 分，
-你現在大概會給幾分？」
+「如果用 1 到 5 分，你現在大概會給幾分？」
 
 「為什麼是這個分數？」`),
 
-    createCard('STEP 9｜依分數處理後續', `<span class="role-badge badge-a">締結 A 對來賓說：</span>
+    card("STEP 9｜依分數處理後續", `<span class="badge a">締結 A 對來賓說：</span>
 
 【4～5分】
 「${guestTitle}，基於你現在的意願分數，
@@ -510,29 +588,23 @@ ${data.referrer}
 填寫不代表你已經加入，
 而是代表你有意願進一步了解。
 
-填寫之後，
-會員委員會會安排一個訪談。
-
-在訪談中，
-我們會更完整了解你的專業，
+填寫之後，會員委員會會安排訪談。
+在訪談中，我們會更完整了解你的專業，
 你也可以更深入確認這個系統是否適合你。
 
-這是一個雙方互相了解的過程，
-不是單方面的承諾。」
+這是一個雙方互相了解的過程，不是單方面的承諾。」
 
 【2～3分】
 「我理解你現在可能還在觀察。
-那你比較想再了解的是時間投入、實際成效，
-還是分會夥伴之間的合作方式？」
+那你比較想再了解的是時間投入、實際成效，還是合作方式？」
 
 【1分】
 「沒問題，今天先認識就很好。
-之後如果你想多了解合作模式，
-也可以再請引薦人跟我們連結。」`)
+之後如果你想多了解合作模式，也可以再請引薦人跟我們連結。」`)
   ];
 
-  const onlineCards = [
-    createCard('STEP 1｜締結B線上開場', `<span class="role-badge badge-b">締結 B：</span>
+  const online = [
+    card("STEP 1｜締結B線上開場", `<span class="badge b">締結 B：</span>
 
 「各位早安，歡迎來到今天的線上例會。
 
@@ -540,7 +612,7 @@ ${data.referrer}
 先邀請他的引薦人 ${data.referrer}，
 分享為什麼邀請他來到金鈺分會。」`),
 
-    createCard('STEP 2｜引薦人說明邀請原因', `<span class="role-badge badge-r">引薦人：</span>
+    card("STEP 2｜引薦人說明邀請原因", `<span class="badge r">引薦人：</span>
 
 「因為 ${guestTitle} 在 ${data.industry} 這個領域有專業，
 我觀察到他目前正在拓展『${data.challenge}』這一塊。
@@ -553,9 +625,9 @@ ${data.referrer}
 不用有壓力，
 主要是看看這樣的合作模式對他有沒有幫助。」
 
-<div class="warning">避免說：他很辛苦、來看看熱不熱鬧、對分會有幫助、人很多很厲害。</div>`),
+<div class="warn">避免說：他很辛苦、來看看熱不熱鬧、對分會有幫助、人很多很厲害。</div>`),
 
-    createCard('STEP 3｜締結B承接並交給締結A', `<span class="role-badge badge-b">締結 B：</span>
+    card("STEP 3｜締結B承接並交給締結A", `<span class="badge b">締結 B：</span>
 
 「剛剛聽完 ${data.referrer} 的分享，
 我覺得 ${guestTitle} 的狀況其實蠻清楚的。
@@ -569,34 +641,23 @@ ${data.referrer}
 
 那我把時間交給 ${data.closerA}。」`),
 
-    createCard('STEP 4｜締結A對來賓做第一階段提問', `<span class="role-badge badge-a">締結 A 對來賓說：</span>
+    card("STEP 4｜締結A對來賓做第一階段提問", `<span class="badge a">締結 A 對來賓說：</span>
 
 「${guestTitle}，我想先簡單了解一下你的狀況。」
 
 ① 事業背景：
-「請問你目前主要從事什麼事業？」
-「這個事業做多久了？」
-「目前公司規模大概如何？」
+${list(ai.firstQuestions)}
 
 ② 成就感：
-「在你的事業裡，
-什麼事情會讓你覺得最有成就感？」
+「在你的事業裡，什麼事情會讓你覺得最有成就感？」
 
 ③ 事業目標：
-「未來 1 到 3 年，
-你有什麼比較想達成的事業目標嗎？」
+「未來 1 到 3 年，你有什麼比較想達成的事業目標嗎？」
 
 ④ 核心探索：
-「剛剛資料裡有提到，
-你目前在『${data.challenge}』這一塊有挑戰。
+${list(ai.painQuestions)}`),
 
-我想了解一下，
-這件事目前對你最大的心力消耗是什麼？」
-
-「如果一直沒有改善，
-接下來半年可能會發生什麼事？」`),
-
-    createCard('STEP 5｜締結A做第二階段價值引導', `<span class="role-badge badge-a">締結 A 對來賓說：</span>
+    card("STEP 5｜締結A做第二階段價值引導", `<span class="badge a">締結 A 對來賓說：</span>
 
 「我整理一下你剛剛講的狀況。
 
@@ -606,30 +667,21 @@ ${data.referrer}
 
 「${ai.valueQuestion}」
 
-「比較像是客源穩定一點，
-還是可以接觸到更精準的客戶？」
+<div class="box">這一段不要介紹 BNI。讓來賓自己說出他想要的結果。</div>`),
 
-<div class="highlight-box">這一段不要介紹 BNI。讓來賓自己說出他想要的結果。</div>`),
-
-    createCard('STEP 6｜締結B做線上例會前提醒', `<span class="role-badge badge-b">締結 B：</span>
+    card("STEP 6｜締結B做線上例會前提醒", `<span class="badge b">締結 B：</span>
 
 「${guestTitle}，等一下線上例會開始後，
 想邀請你注意幾件事：
 
-第一，請全程開鏡頭，
-因為商務交流是雙向互動。
-
-第二，請完整參與，
-不要提早下線，
-這樣你才看得到完整的運作方式。
-
-第三，你可以特別觀察，
-哪些產業可能跟你有合作或連結的機會。
+第一，請全程開鏡頭，因為商務交流是雙向互動。
+第二，請完整參與，不要提早下線。
+第三，你可以特別觀察，哪些產業可能跟你有合作或連結的機會。
 
 會後也請幫我們預留 15 分鐘，
 我們會再陪你聊一下今天的感受。」`),
 
-    createCard('STEP 7｜正式線上例會，來賓觀察', `來賓進入觀察模式。
+    card("STEP 7｜正式線上例會，來賓觀察", `來賓進入觀察模式。
 
 重點：
 1. 全程開鏡頭。
@@ -638,135 +690,74 @@ ${data.referrer}
 4. 觀察會員如何引薦與感恩。
 5. 觀察有哪些產業可能與自己連結。`),
 
-    createCard('STEP 8｜會後 VIP 室，締結A主導締結', `<span class="role-badge badge-a">締結 A 對來賓說：</span>
+    card("STEP 8｜會後 VIP 室，締結A主導締結", `<span class="badge a">締結 A 對來賓說：</span>
 
-「${guestTitle}，今天哪一段，
-你比較有感？」
+「${guestTitle}，今天哪一段，你比較有感？」
 
-「裡面有沒有哪幾個產業，
-你覺得比較有機會合作？」
+「裡面有沒有哪幾個產業，你覺得比較有機會合作？」
 
-「像這樣的合作模式，
-對你目前『${data.challenge}』的狀況，
-你覺得會有幫助嗎？」
+「像這樣的合作模式，對你目前『${data.challenge}』的狀況，你覺得會有幫助嗎？」
 
-「如果用 1 到 5 分，
-你現在大概會給幾分？」
+「如果用 1 到 5 分，你現在大概會給幾分？」
 
 「為什麼是這個分數？」`),
 
-    createCard('STEP 9｜依分數處理後續', `<span class="role-badge badge-a">締結 A 對來賓說：</span>
+    card("STEP 9｜依分數處理後續", `<span class="badge a">締結 A 對來賓說：</span>
 
 【4～5分】
-「${guestTitle}，基於你現在的意願分數，
-我想邀請你先填寫申請書。
+「${guestTitle}，基於你現在的意願分數，我想邀請你先填寫申請書。
 
 填寫不代表你已經加入，
 而是代表你有意願進一步了解。
 
-填寫之後，
-會員委員會會安排一個訪談。
-
-在訪談中，
-我們會更完整了解你的專業，
-你也可以更深入確認這個系統是否適合你。
-
-這是一個雙方互相了解的過程，
-不是單方面的承諾。」
+填寫之後，會員委員會會安排訪談，
+讓雙方更清楚是否適合。」
 
 【2～3分】
-「我理解你現在可能還在觀察。
-那你比較想再了解的是時間投入、實際成效，
-還是分會夥伴之間的合作方式？」
+「你比較想再了解的是時間投入、實際成效，還是合作方式？」
 
 【1分】
-「沒問題，今天先認識就很好。
-之後如果你想多了解合作模式，
-也可以再請引薦人跟我們連結。」`)
+「今天先認識就很好，之後想了解也可以再連結。」`)
   ];
 
-  const finalCards = [
-    createCard('異議處理', `● 太忙：
-「我懂，你在意的其實不是有沒有興趣，
-而是值不值得花這個時間，對嗎？」
+  const final = [
+    card("異議處理", `● 太忙：
+「我懂，你在意的其實不是有沒有興趣，而是值不值得花這個時間，對嗎？」
 
 ● 沒效果：
-「你之前那次經驗，應該有點失望對吧。
-我比較好奇的是，當時有沒有人教你怎麼使用？」
+「你之前那次經驗應該有點失望。我比較好奇的是，當時有沒有人教你怎麼使用？」
 
 ● 費用：
-「你會這樣評估，代表你是重視投資效益的經營者。
-那如果要評估值不值得，你最在意的是回收時間、客源品質，還是合作穩定度？」
+「你會這樣評估，代表你是重視投資效益的經營者。那你最在意的是回收時間、客源品質，還是合作穩定度？」
 
 ● 再看看：
-「你想再看的，是制度運作，
-還是分會夥伴之間的互動感受？」
+「你想再看的，是制度運作，還是分會夥伴之間的互動感受？」
 
 ● 不適合：
-「你是在擔心自己做不好，
-還是不知道怎麼開始？」`),
+「你是在擔心自己做不好，還是不知道怎麼開始？」`),
 
-    createCard('稱呼使用原則｜BNI文化', `在 BNI 強調「專業平等、關係經營」的文化裡，
-稱呼不只是禮貌問題，
-而是會直接影響互動氛圍與信任建立。
+    card("稱呼使用原則｜BNI文化", `在 BNI 強調「專業平等、關係經營」的文化裡，
+稱呼不只是禮貌，而是會影響互動氛圍與信任建立。
 
-建議正式稱呼：
+正式場合建議稱呼：
 「${guestTitle}」
 
-為什麼建議用「${guestTitle}」？
-
-1. 專業感與定位更清楚
-「總」代表的是一種職務與專業角色，
-讓對方在團隊中被視為領域負責人。
-
-2. 比較符合 BNI 的商務氛圍
-BNI 強調的是商業合作與專業信任，
-「${guestTitle}」聽起來更像合作夥伴，
-不是單純買賣關係。
-
-3. 對外引薦更有說服力
-「我介紹 ${guestTitle} 給你」
-會比「我介紹 ${casualTitle} 給你」
-更容易讓第三方產生信任感與期待值。
-
-使用原則：
-例會 / 商務場合 / 引薦時 → 用「${guestTitle}」
-私下互動 / 已熟識 / 氣氛輕鬆時 → 可視情況用「${casualTitle}」
+私下熟識後可視情況稱呼：
+「${casual}」
 
 核心原則：
 檯面上專業，檯面下溫度。`)
   ];
 
-  const cards = [
-    ...commonCards,
-    ...(currentMode === 'physical' ? physicalCards : onlineCards),
-    ...finalCards
-  ];
-
-  cards.forEach(card => {
-    const el = document.createElement('div');
-    el.className = 'card';
-    el.innerHTML = `
-      <button class="copy-btn" onclick="copyToClipboard(this)">複製</button>
-      <h3>${card.title}</h3>
-      <div class="script-content">${card.content}</div>
-    `;
-    results.appendChild(el);
-  });
+  render([...common, ...(currentMode === "physical" ? physical : online), ...final]);
 }
 
-function copyToClipboard(btn) {
-  const content = btn.parentElement.querySelector('.script-content').innerText;
-  navigator.clipboard.writeText(content).then(() => {
+function copyCard(btn){
+  const text = btn.parentElement.querySelector(".content").innerText;
+  navigator.clipboard.writeText(text).then(() => {
     const old = btn.innerText;
-    btn.innerText = '已複製';
-    btn.style.background = '#a62626';
-    btn.style.color = 'white';
-    setTimeout(() => {
-      btn.innerText = old;
-      btn.style.background = '';
-      btn.style.color = '';
-    }, 1200);
+    btn.innerText = "已複製";
+    setTimeout(() => btn.innerText = old, 1200);
   });
 }
 </script>
